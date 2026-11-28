@@ -23,7 +23,10 @@ public class MainController {
         Alert alert = new Alert(AlertType.INFORMATION);
         alert.setTitle("Néjvegy");
         alert.setHeaderText("Triangle névjegye");
-        alert.setContentText("Triangle\nVerzió: 0.9\nCopyright (c) 2026, Sallai András\nSzerző: Sallai András\nLicenc: MIT licenc");
+        alert.setContentText("Triangle\nVerzió: 0.9\n" + 
+        "Copyright (c) 2026, Sallai András\n"+
+        "Szerző: Sallai András\nLicenc: MIT licenc");
+        alert.initOwner(App.currentStage);
         alert.show();
     }
 
@@ -62,6 +65,7 @@ public class MainController {
             alert.setTitle("Hiba");
             alert.setHeaderText("Beviteli hiba");
             alert.setContentText("Az alap vagy a magasság helytelen!");
+            alert.initOwner(App.currentStage);
             alert.show();
         }
     }
