@@ -27,12 +27,29 @@ public class MainController {
         String baserStr = baseField.getText();
         String heightStr = heightField.getText();
 
-        if(!baserStr.isEmpty() && !heightStr.isEmpty()) {
-            double base = Double.parseDouble(baserStr);
-            double heihgt = Double.parseDouble(heightStr);
+        boolean isGoodInput = true;
 
-            double area = base * heihgt / 2;
+        if(baserStr.isEmpty() || heightStr.isEmpty()) {
+            isGoodInput = false;
+        }
 
+        if(!baserStr.matches("[0-9.]+") || !heightStr.matches("[0-9.]+")) {
+            isGoodInput = false;
+        }
+
+        double base = -1;
+        double height = -1;
+        if(isGoodInput) {
+            base = Double.parseDouble(baserStr);
+            height = Double.parseDouble(heightStr);
+            
+            if(base <= 0 || height <= 0) {
+                isGoodInput = false;
+            }
+        }
+
+        if(isGoodInput) {
+            double area = base * height / 2;
             areaFiled.setText(Double.toString(area));
         }else {
             System.err.println("Hiba! A bemenet helytelen!");
