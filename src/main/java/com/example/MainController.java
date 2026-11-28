@@ -26,48 +26,77 @@ public class MainController {
         alert.setContentText("Triangle\nVerzió: 0.9\n" + 
         "Copyright (c) 2026, Sallai András\n"+
         "Szerző: Sallai András\nLicenc: MIT licenc");
-        alert.initOwner(App.currentStage);
+        // alert.initOwner(App.currentStage);
         alert.show();
     }
 
     @FXML
     void onClickCalcButton(ActionEvent event) {
-        String baserStr = baseField.getText();
-        String heightStr = heightField.getText();
+        TriangleDto triangleDto = getData();
 
         boolean isGoodInput = true;
+        isGoodInput = isNotEmpty(triangleDto);
+        isGoodInput = isNumber(triangleDto);
 
-        if(baserStr.isEmpty() || heightStr.isEmpty()) {
-            isGoodInput = false;
-        }
-
-        if(!baserStr.matches("[0-9.]+") || !heightStr.matches("[0-9.]+")) {
-            isGoodInput = false;
-        }
-
-        double base = -1;
-        double height = -1;
+        Triangle triangle = new Triangle();
         if(isGoodInput) {
-            base = Double.parseDouble(baserStr);
-            height = Double.parseDouble(heightStr);
-            
-            if(base <= 0 || height <= 0) {
+            triangle = new Triangle(
+                Double.parseDouble(triangleDto.baseStr),
+                Double.parseDouble(triangleDto.heightStr)
+            );
+
+            if(triangle.isValidNumber() ){
+                triangle.calcArea();
+            }else {
                 isGoodInput = false;
-            }
-        }
+            }         
+        }        
+        showResult(isGoodInput, triangle.getArea());
 
-        if(isGoodInput) {
-            double area = base * height / 2;
+    }
+
+    private TriangleDto getData() {
+        TriangleDto triangleDto = new TriangleDto();
+        triangleDto.baseStr = baseField.getText();
+        triangleDto.heightStr = heightField.getText();
+        return triangleDto;
+    }
+
+    private boolean isNotEmpty(TriangleDto triangleDto) {
+        if(triangleDto.baseStr.isEmpty() || triangleDto.heightStr.isEmpty()) {
+            return false;
+        }
+        return true;
+    }
+
+    private boolean isNumber(TriangleDto triangleDto) {
+        if(!triangleDto.baseStr.matches("[0-9.]+") || 
+            !triangleDto.heightStr.matches("[0-9.]+")) {
+            return false;
+        }
+        return true;
+    }
+
+    private void showResult(boolean isGoodInput, double area) {
+        if(isGoodInput) {            
             areaFiled.setText(Double.toString(area));
         }else {
-            System.err.println("Hiba! A bemenet helytelen!");
-            Alert alert = new Alert(AlertType.WARNING);
-            alert.setTitle("Hiba");
-            alert.setHeaderText("Beviteli hiba");
-            alert.setContentText("Az alap vagy a magasság helytelen!");
-            alert.initOwner(App.currentStage);
-            alert.show();
-        }
+            showInputError();
+        }        
+    }
+
+    private double calcTriangleArea(double base, double height) {
+        return base * height / 2;
+    }
+
+    private void showInputError() {
+        System.err.println("Hiba! A bemenet helytelen!");
+        Alert alert = new Alert(AlertType.WARNING);
+        alert.setTitle("Hiba");
+        alert.setHeaderText("Beviteli hiba");
+        alert.setContentText("Az alap vagy a magasság helytelen!");
+        alert.initOwner(App.currentStage);
+        alert.show();
     }
 
     @FXML
