@@ -1,5 +1,6 @@
 package com.example;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -19,7 +20,11 @@ public class MainController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
-
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Néjvegy");
+        alert.setHeaderText("Triangle névjegye");
+        alert.setContentText("Triangle\nVerzió: 0.9\nCopyright (c) 2026, Sallai András\nSzerző: Sallai András\nLicenc: MIT licenc");
+        alert.show();
     }
 
     @FXML
@@ -63,7 +68,7 @@ public class MainController {
 
     @FXML
     void onClickExitButton(ActionEvent event) {
-
+        Platform.exit();
     }
 
     @FXML
