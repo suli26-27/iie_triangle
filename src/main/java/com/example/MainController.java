@@ -26,6 +26,7 @@ public class MainController {
         alert.setContentText(
             "Triangle 1.0\nSzerző: Erős István\nLicenc: MIT\nJavaFX"
         );
+        alert.setResizable(true);
         alert.initOwner(App.currenStage);
         alert.show();
     }
